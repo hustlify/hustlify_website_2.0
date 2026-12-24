@@ -39,7 +39,7 @@ const ContactModal = () => {
       } else {
         throw new Error("Submission failed");
       }
-    } catch (error) {
+    } catch {
       setToastMsg("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);

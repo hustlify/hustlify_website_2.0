@@ -1,7 +1,5 @@
-import React, { useEffect, useState } from "react";
-
+import React from "react";
 import { Link } from "react-router-dom";
-import { fetchBlogs } from "../../api/api";
 
 const blogs = [
   { id:1,

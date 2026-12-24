@@ -12,7 +12,7 @@ const HustlifyVision = () => {
 
 
   const location = useLocation();
-const { image, pdf } = location.state || {};
+  const { image = "/hust.jpg", pdf = "/assets/3step.pdf" } = location.state || {};
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -36,12 +36,14 @@ const { image, pdf } = location.state || {};
       console.log("Form submitted successfully!");
 
       // PDF Download
-      const link = document.createElement("a");
-      link.href = pdf;
-      link.setAttribute("download", "Hustlify-Masterclass.pdf");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      if (pdf) {
+        const link = document.createElement("a");
+        link.href = pdf;
+        link.setAttribute("download", "Hustlify-Masterclass.pdf");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
     } else {
       console.error("Failed to submit form.");
     }

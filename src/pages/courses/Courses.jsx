@@ -1,13 +1,10 @@
 import React from 'react';
-import { Helmet } from "react-helmet-async";
+import { Helmet } from 'react-helmet-async';
 import HustlifyHero from './sections/CourseHero';
 import HustlifyBenefits from './sections/Benifit';
-import Testimonials from '../Home/sections/Testimonials';
-import { ParallaxProvider } from 'react-scroll-parallax';
 import HustlifyWelcome from './sections/join';
 import SalesCardsSection from '../Home/sections/SalesCard';
 import { Timeline } from '../../components/ui/timeline';
-import { MobWorkSection } from './sections/Courses/courseMob';
 import Courses1 from './sections/Courses/course';
 function Courses() {
 const hustlifyTimeline = [
@@ -60,9 +57,8 @@ const hustlifyTimeline = [
 
 
 
-const isMobile = window.innerWidth < 768;
   return (
-    <ParallaxProvider>
+    <div>
       <Helmet>
         <title>Sales Training Courses | Hustlify</title>
         <meta
@@ -84,7 +80,7 @@ const isMobile = window.innerWidth < 768;
       
       <HustlifyBenefits />
       <HustlifyWelcome/>
-    </ParallaxProvider>
+    </div>
   );
 }
 

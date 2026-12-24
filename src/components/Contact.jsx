@@ -46,7 +46,7 @@ data.append("message", formData.message);
       } else {
         alert("Submission failed. Please try again.");
       }
-    } catch (err) {
+    } catch {
       alert("Error occurred. Check your internet connection.");
     } finally {
       setSubmitting(false);
@@ -107,7 +107,7 @@ data.append("message", formData.message);
                   Our Office
                 </h4>
                 <p className="text-gray-600 ml-7 text-sm sm:text-base">
-                  Hustlify Sales School Pvt Ltd, Hilite Business Park, Phase 2, 7th Floor, Calicut, Kerala 673637
+                  Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Kozhikode, Pantheeramkavu, Kerala 673637
                 </p>
               </div>
 
@@ -116,7 +116,9 @@ data.append("message", formData.message);
                   <FaEnvelope className="text-black" />
                   Contact Us
                 </h4>
-                <p className="text-gray-600 ml-7 text-sm sm:text-base">+91 96330 64335</p>
+                <p className="text-gray-600 ml-7 text-sm sm:text-base">
+                  <a href="tel:+919633064335" className="hover:underline">+91 96330 64335</a>
+                </p>
                 <p className="text-gray-600 ml-7 text-sm sm:text-base">hustlify.in@gmail.com</p>
               </div>
             </motion.div>

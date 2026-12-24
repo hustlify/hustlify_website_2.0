@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { cn } from "../../lib/utils"; // Assuming cn is exported from utils.js or similar
 
 export const Timeline = ({ data }) => {
   const ref = useRef(null);
@@ -25,7 +24,7 @@ export const Timeline = ({ data }) => {
   return (
     <div
       ref={containerRef}
-      className="w-full  bg-black text-white font-sans md:px-10"
+      className="relative w-full bg-black text-white font-sans md:px-10"
     >
       <div className="max-w-7xl mx-auto py-20 px-4 md:px-8 lg:px-10">
         <h2 className="text-4xl md:text-6xl font-bold mb-4 max-w-4xl text-gray-100">

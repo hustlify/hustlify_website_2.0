@@ -1,5 +1,7 @@
 import React from "react";
-import CountUp from "react-countup";
+import CountUpModule from "react-countup";
+
+const CountUp = CountUpModule?.default ?? CountUpModule;
 
 const stats = [
   {

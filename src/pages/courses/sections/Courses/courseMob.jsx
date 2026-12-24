@@ -1,8 +1,6 @@
+import "./courses.css";
 
-import { GoArrowDownLeft } from "react-icons/go";
-import "./courses.css"
-
-export const MobWorkSection = () => {tjohm
+export const MobWorkSection = () => {
   const items = [
   {
     image: "https://s44783.pcdn.co/in/wp-content/uploads/sites/3/2022/03/What-is-the-Difference-Between-Sales-and-Marekting-1.jpg.webp",

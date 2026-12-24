@@ -1,6 +1,6 @@
 // src/router/Router.jsx
-import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainLayout from '../layout/MainLayout'; // Adjust path as needed
 import ScrollToTop from '../components/ScrollTop';
 import LoadingTicker from '../components/Loader'; // Adjust path as needed

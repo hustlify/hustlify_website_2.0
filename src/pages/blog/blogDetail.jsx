@@ -12,9 +12,11 @@ const blogs = [
 
 const BlogDetail = () => {
   const { id } = useParams();
-  const blogitem = blogs.find((blog) => blog.id === parseInt(id));
+  const blogitem = blogs.find((blog) => blog.id === parseInt(id, 10));
 
-  // if (!blogitem) return <div className="p-8">Blog not found</div>;
+  if (!blogitem) {
+    return <div className="max-w-4xl mx-auto px-4 py-10 text-center text-white">Blog not found</div>;
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
