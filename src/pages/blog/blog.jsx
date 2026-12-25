@@ -93,7 +93,7 @@ const BlogPage = () => {
             <div
               key={index}
               className="bg-white rounded-lg shadow-md overflow-hidden group hover:shadow-xl transition"
-            >                      <Link to={`/blog/${blog.id}`} className="block">
+            >                      <Link to={`/blog/${blog.id}/`} className="block">
 
               <img
                 src={blog.image}

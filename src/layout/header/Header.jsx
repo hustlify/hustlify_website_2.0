@@ -10,15 +10,15 @@ function Header() {
 <div className="max-w-[1400px] mx-auto px-4 md:px-0 px-custom py-3 flex items-center justify-between relative">
         {/* Logo - Left */}
         <Link to="/" className="flex-shrink-0 z-50">
-          <img src="/logo.png" alt="Logo" className="h-16 w-24 object-contain" />
+          <img src="/logo.png" alt="Hustlify Sales School" className="h-16 w-24 object-contain" />
         </Link>
 
         {/* Center Nav Links */}
         <ul className="hidden md:flex gap-10 text-md font-normal absolute left-1/2 transform -translate-x-1/2">
           <li><Link to="/" className="hover:text-yellow-200 transition">Home</Link></li>
-          <li><Link to="/about" className="hover:text-yellow-200 transition">About</Link></li>
-          <li><Link to="/courses" className="hover:text-yellow-200 transition">Courses</Link></li>
-          <li><Link to="/resources" className="hover:text-yellow-200 transition">Resources</Link></li>
+          <li><Link to="/about/" className="hover:text-yellow-200 transition">About</Link></li>
+          <li><Link to="/courses/" className="hover:text-yellow-200 transition">Courses</Link></li>
+          <li><Link to="/resources/" className="hover:text-yellow-200 transition">Resources</Link></li>
           {/* <li><Link to="/blog" className="hover:text-yellow-200 transition">Blog</Link></li> */}
         </ul>
 
@@ -62,9 +62,9 @@ function Header() {
         }`}
       >
         <Link onClick={() => setMenuOpen(false)} to="/">Home</Link>
-        <Link onClick={() => setMenuOpen(false)} to="/about">About Us</Link>
-        <Link onClick={() => setMenuOpen(false)} to="/courses">Courses</Link>
-        <Link onClick={() => setMenuOpen(false)} to="/resources">Resources</Link>
+        <Link onClick={() => setMenuOpen(false)} to="/about/">About Us</Link>
+        <Link onClick={() => setMenuOpen(false)} to="/courses/">Courses</Link>
+        <Link onClick={() => setMenuOpen(false)} to="/resources/">Resources</Link>
         {/* <a onClick={() => setMenuOpen(false)} href="/blog">Blog</a> */}
         <a
           onClick={() => setMenuOpen(false)}

@@ -1,0 +1,175 @@
+[
+  {
+    "@type": "EducationalOrganization",
+    "@id": "https://www.hustlify.in/#organization",
+    "name": "Hustlify Sales School",
+    "alternateName": [
+      "Hustlify",
+      "Hustlify Institute"
+    ],
+    "url": "https://www.hustlify.in/",
+    "logo": "https://www.hustlify.in/images/hustlify-banner.jpg",
+    "sameAs": [
+      "https://www.facebook.com/hustlifysalestraining/",
+      "https://www.instagram.com/hustlify.in/",
+      "https://www.linkedin.com/company/104866230/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Pantheeramkavu",
+      "addressLocality": "Kozhikode",
+      "addressRegion": "Kerala",
+      "postalCode": "673637",
+      "addressCountry": "IN"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-9633064335",
+      "contactType": "customer service",
+      "areaServed": "IN"
+    }
+  },
+  {
+    "@type": "Course",
+    "@id": "https://www.hustlify.in/#course",
+    "name": "4-Month Sales Training Program",
+    "description": "Master high-ticket closing and communication skills, with guaranteed job placement for students admitted after our screening and 3-day workshop.",
+    "provider": {
+      "@id": "https://www.hustlify.in/#organization"
+    },
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "Offline",
+      "location": {
+        "@type": "Place",
+        "name": "Hustlify Sales School",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Pantheeramkavu",
+          "addressLocality": "Kozhikode",
+          "addressRegion": "Kerala",
+          "postalCode": "673637",
+          "addressCountry": "IN"
+        }
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.hustlify.in/courses/",
+        "priceCurrency": "INR",
+        "price": "0",
+        "availability": "https://schema.org/InStock",
+        "description": "Pay fees only after placement."
+      },
+      "courseSchedule": {
+        "@type": "Schedule",
+        "repeatFrequency": "Monthly",
+        "repeatCount": 4
+      }
+    }
+  },
+  {
+    "@type": "LocalBusiness",
+    "@id": "https://www.hustlify.in/#localbusiness",
+    "name": "Hustlify Sales School",
+    "alternateName": [
+      "Hustlify",
+      "Hustlify Institute"
+    ],
+    "image": "https://www.hustlify.in/images/hustlify-banner.jpg",
+    "telephone": "+91-9633064335",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Pantheeramkavu",
+      "addressLocality": "Kozhikode",
+      "addressRegion": "Kerala",
+      "postalCode": "673637",
+      "addressCountry": "IN"
+    },
+    "url": "https://www.hustlify.in/",
+    "priceRange": "₹10,000 after job placement"
+  },
+  {
+    "@type": "Product",
+    "@id": "https://www.hustlify.in/#product",
+    "name": "Sales Training Program",
+    "brand": "Hustlify Sales School",
+    "description": "4-month practical sales training with placement support.",
+    "url": "https://www.hustlify.in/courses/",
+    "image": "https://www.hustlify.in/images/hustlify-banner.jpg"
+  },
+  {
+    "@type": "Article",
+    "@id": "https://www.hustlify.in/#article",
+    "headline": "Sales Training Companies in India",
+    "description": "A detailed guide comparing the top sales training companies in India.",
+    "publisher": {
+      "@id": "https://www.hustlify.in/#organization"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.hustlify.in/sales-training-companies-india/"
+    }
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.hustlify.in/#breadcrumbs",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.hustlify.in/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sales Training",
+        "item": "https://www.hustlify.in/courses/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Sales Training Companies in India",
+        "item": "https://www.hustlify.in/sales-training-companies-india/"
+      }
+    ]
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://www.hustlify.in/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which is the best sales training institute in Kerala?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hustlify Sales School in Calicut is one of the best sales training institutes in Kerala with a practical 4-month program and placement support."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Hustlify provide placement support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Hustlify provides full placement support and students can pay fees only after getting a job. We screen every applicant and run a 3-day workshop before each batch starts, and admit only students who show they can succeed in sales. That is why we guarantee job placement for the students we admit. Past record is no guarantee of future prospects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is included in the 4-month program?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "High-ticket closing, objection handling, communication skills, lead generation and job placement guidance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is Hustlify Sales School located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hustlify Sales School is located at Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Kozhikode, Pantheeramkavu, Kerala 673637."
+        }
+      }
+    ]
+  }
+]
