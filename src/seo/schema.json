@@ -95,12 +95,7 @@
     "brand": "Hustlify Sales School",
     "description": "4-month practical sales training with placement support.",
     "url": "https://www.hustlify.in/courses/",
-    "image": "https://www.hustlify.in/images/hustlify-banner.jpg",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "327"
-    }
+    "image": "https://www.hustlify.in/images/hustlify-banner.jpg"
   },
   {
     "@type": "Article",
