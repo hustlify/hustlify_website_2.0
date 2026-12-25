@@ -5,10 +5,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { trackPhoneTilt } from './phoneTilt.js';
 
 const SPIN_SECONDS = 18;    // one full swing: left -> right -> left
 const SPIN_RANGE = 90;      // total swing in degrees, centred on the front
 const TILT = -0.26;         // radians: top leans away, so we look at the emblem slightly from above
+const TILT_SWAY = 0.25;     // how much of the automatic swing remains while the phone's tilt steers it
 const DENSITY_GAIN = 0.62;  // keeps additive glow from clipping to white
 const FIT_W = 4.4, FIT_H = 2.7; // world size the emblem (plus push room) must fit into
 const TAN15 = Math.tan(THREE.MathUtils.degToRad(15));
@@ -186,7 +188,7 @@ const DOTS = LITE ? 38000 : 66000;
 const DOT_SCALE = LITE ? 1.28 : 1;
 const MAX_DPR = LITE ? 1.25 : 1.5;
 
-export function mountEmblem({ container, eventTarget, url, getFocus, onProgress, onReady, onError }) {
+export function mountEmblem({ container, eventTarget, url, getFocus, onProgress, onReady, onError, onTiltState }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const abort = new AbortController();
   let disposed = false, raf = 0, worker = null, cleanup = () => {};
@@ -310,6 +312,10 @@ export function mountEmblem({ container, eventTarget, url, getFocus, onProgress,
     eventTarget.addEventListener('pointerdown', onDown);
     eventTarget.addEventListener('pointerleave', onLeave);
 
+    // On phones, tilting the device turns the emblem with it.
+    const phone = reduced ? null : trackPhoneTilt({ tapTarget: container, onState: onTiltState });
+    let tiltMix = 0, lean = 0, pitch = 0;
+
     // Only render while the hero is on screen.
     let visible = true;
     const io = new IntersectionObserver(([en]) => {
@@ -354,8 +360,13 @@ export function mountEmblem({ container, eventTarget, url, getFocus, onProgress,
         // Movement: side-to-side sway, a slow breathing tilt and a gentle float. The cursor never steers it.
         spinSpeed += ((assemble >= 1 ? (Math.PI * 2) / SPIN_SECONDS : 0) - spinSpeed) * ease(dt, 0.8);
         spinPhase = (spinPhase + spinSpeed * dt) % (Math.PI * 2);
-        U.uSpin.value = THREE.MathUtils.degToRad(SPIN_RANGE / 2) * Math.sin(spinPhase);
-        U.uTilt.value = TILT + 0.06 * Math.sin(t * 0.37);
+        const { tilt } = phone;
+        tiltMix += ((tilt.active ? 1 : 0) - tiltMix) * ease(dt, 2);
+        lean += (tilt.lean - lean) * ease(dt, 8);
+        pitch += (tilt.pitch - pitch) * ease(dt, 8);
+        const sway = THREE.MathUtils.lerp(1, TILT_SWAY, tiltMix);
+        U.uSpin.value = THREE.MathUtils.degToRad(SPIN_RANGE / 2) * Math.sin(spinPhase) * sway + lean * tiltMix;
+        U.uTilt.value = TILT + 0.06 * Math.sin(t * 0.37) + pitch * tiltMix;
         U.uFloat.value = 0.06 * Math.sin(t * 0.6);
 
         const live = ready && cursorOnEmblem ? 1 : 0;
@@ -391,6 +402,7 @@ export function mountEmblem({ container, eventTarget, url, getFocus, onProgress,
     raf = requestAnimationFrame(frame);
 
     cleanup = () => {
+      phone?.dispose();
       ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis);
       eventTarget.removeEventListener('pointermove', onMove);
       eventTarget.removeEventListener('pointerdown', onDown);
