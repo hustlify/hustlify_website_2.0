@@ -5,9 +5,9 @@ export const SITE = 'https://www.hustlify.in';
 export const PAGES = [
   {
     path: '/',
-    title: 'Hustlify Institute | Sales Training Institute in Calicut, Kerala',
+    title: 'Hustlify Sales School | Sales Training Institute in Calicut, Kerala',
     description:
-      'Hustlify Institute (Hustlify Sales School) is a sales training institute in Calicut, Kerala: 4-month practical program, high-ticket closing, live practice & placement support.',
+      'Hustlify Sales School is a sales training institute in Calicut, Kerala: 4-month practical program, high-ticket closing, live practice & placement support.',
   },
   {
     path: '/about/',
@@ -30,11 +30,11 @@ export const PAGES = [
   {
     path: '/blog/',
     title: 'Sales Career Blog | Hustlify',
-    description: 'Sales frameworks, career advice and real-world tactics from Hustlify Institute in Calicut, Kerala.',
+    description: 'Sales frameworks, career advice and real-world tactics from Hustlify Sales School in Calicut, Kerala.',
   },
   {
     path: '/sales-training-companies-india/',
-    title: 'Sales Training Companies in India | Hustlify Institute',
+    title: 'Sales Training Companies in India | Hustlify Sales School',
     description:
       'Discover the best sales training companies in India and learn how to choose the right program to close more deals.',
   },

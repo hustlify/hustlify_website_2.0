@@ -9,7 +9,7 @@ function SalesTrainingCompanies() {
         <h1>Sales Training Companies in India: Complete Guide</h1>
 
         <p>
-        Hustlify Institute is among the most trusted <strong>sales training companies in India</strong>, delivering a results-driven <strong>sales training program</strong> from Calicut, Kerala. Our intensive 4-month program focuses on <strong>high-ticket sales closing</strong>, real-world practice, and <em>pay-after-placement support</em>, helping learners build successful sales careers across India.
+        Hustlify Sales School is among the most trusted <strong>sales training companies in India</strong>, delivering a results-driven <strong>sales training program</strong> from Calicut, Kerala. Our intensive 4-month program focuses on <strong>high-ticket sales closing</strong>, real-world practice, and <em>pay-after-placement support</em>, helping learners build successful sales careers across India.
         </p>
 
         <h2>Best Sales Training Institute in India – Why Hustlify Stands Out</h2>
@@ -47,13 +47,13 @@ function SalesTrainingCompanies() {
 
         <img 
           src="/hust.jpg" 
-          alt="Students practicing sales techniques in a professional classroom environment at Hustlify Institute" 
+          alt="Students practicing sales techniques in a professional classroom environment at Hustlify Sales School" 
           width="800" 
           height="450"
         />
 
         <p>
-        Along with Hustlify Institute, the following are well-known sales training organizations operating in India:
+        Along with Hustlify Sales School, the following are well-known sales training organizations operating in India:
         </p>
 
         <h3>RAIN Group</h3>
@@ -87,7 +87,7 @@ function SalesTrainingCompanies() {
 
         <h3>Which is the best sales training institute in Kerala?</h3>
         <p>
-        Hustlify Institute in Calicut is one of the leading sales training institutes in Kerala, known for its practical curriculum and placement-focused approach.
+        Hustlify Sales School in Calicut is one of the leading sales training institutes in Kerala, known for its practical curriculum and placement-focused approach.
         </p>
 
         <h3>Does Hustlify offer placement support?</h3>
@@ -116,7 +116,7 @@ function SalesTrainingCompanies() {
         Take the next step toward becoming a high-performing sales professional.
         <a href="#contact">Contact us</a> or
         <a href="/courses/">enroll now</a>
-        to join Hustlify Institute’s 4-month practical sales training program and start closing high-value deals with confidence.
+        to join Hustlify Sales School’s 4-month practical sales training program and start closing high-value deals with confidence.
         </p>
 
         <p>

@@ -2,7 +2,11 @@
   {
     "@type": "EducationalOrganization",
     "@id": "https://www.hustlify.in/#organization",
-    "name": "Hustlify Institute",
+    "name": "Hustlify Sales School",
+    "alternateName": [
+      "Hustlify",
+      "Hustlify Institute"
+    ],
     "url": "https://www.hustlify.in/",
     "logo": "https://www.hustlify.in/images/hustlify-banner.jpg",
     "sameAs": [
@@ -40,7 +44,7 @@
       "endDate": "2026-01-31",
       "location": {
         "@type": "Place",
-        "name": "Hustlify Institute",
+        "name": "Hustlify Sales School",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Pantheeramkavu",
@@ -63,7 +67,11 @@
   {
     "@type": "LocalBusiness",
     "@id": "https://www.hustlify.in/#localbusiness",
-    "name": "Hustlify Institute",
+    "name": "Hustlify Sales School",
+    "alternateName": [
+      "Hustlify",
+      "Hustlify Institute"
+    ],
     "image": "https://www.hustlify.in/images/hustlify-banner.jpg",
     "telephone": "+91-9633064335",
     "address": {
@@ -81,7 +89,7 @@
     "@type": "Product",
     "@id": "https://www.hustlify.in/#product",
     "name": "Sales Training Program",
-    "brand": "Hustlify Institute",
+    "brand": "Hustlify Sales School",
     "description": "4-month practical sales training with placement support.",
     "url": "https://www.hustlify.in/courses/",
     "image": "https://www.hustlify.in/images/hustlify-banner.jpg",
@@ -137,7 +145,7 @@
         "name": "Which is the best sales training institute in Kerala?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Hustlify Institute in Calicut is one of the best sales training institutes in Kerala with a practical 4-month program and placement support."
+          "text": "Hustlify Sales School in Calicut is one of the best sales training institutes in Kerala with a practical 4-month program and placement support."
         }
       },
       {
@@ -158,10 +166,10 @@
       },
       {
         "@type": "Question",
-        "name": "Where is Hustlify Institute located?",
+        "name": "Where is Hustlify Sales School located?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Hustlify Institute is located at Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Kozhikode, Pantheeramkavu, Kerala 673637."
+          "text": "Hustlify Sales School is located at Hustlify sales school, Phase 2, 4th Floor, HiLITE Business Park, State Highway 28, Palazhi, Kozhikode, Pantheeramkavu, Kerala 673637."
         }
       }
     ]

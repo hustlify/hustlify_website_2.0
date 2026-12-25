@@ -10,7 +10,7 @@ function Header() {
 <div className="max-w-[1400px] mx-auto px-4 md:px-0 px-custom py-3 flex items-center justify-between relative">
         {/* Logo - Left */}
         <Link to="/" className="flex-shrink-0 z-50">
-          <img src="/logo.png" alt="Hustlify Institute" className="h-16 w-24 object-contain" />
+          <img src="/logo.png" alt="Hustlify Sales School" className="h-16 w-24 object-contain" />
         </Link>
 
         {/* Center Nav Links */}
