@@ -29,6 +29,8 @@ const Footer = () => {
         <Link to="/resources/" className="hover:text-yellow-200 transition">Resources</Link>
         <Link to="/sales-training-companies-india/" className="hover:text-yellow-200 transition">Sales Training Companies in India</Link>
       </nav>
+      <p className="text-sm text-white/90 mb-2">Rated 4.9 out of 5 from 327 reviews</p>
+      <p className="text-sm text-white/70 mb-6">Past record is no guarantee of future prospects.</p>
       <p className="text-sm text-white/90">
         Copyright © 2025 <span className="font-semibold">Hustlify</span>, Ltd. All Rights Reserved.
       </p>

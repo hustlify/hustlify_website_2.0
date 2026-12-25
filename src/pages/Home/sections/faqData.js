@@ -20,4 +20,14 @@ export const faqData = [
     answer:
       "You’ll get structured weekly performance reviews, 1-on-1 mentorship, and access to expert-led workshops during the entire program.",
   },
+  {
+    question: "Does Hustlify guarantee job placement?",
+    answer:
+      "Yes, for the students we admit. We screen every applicant and run a 3-day workshop before each batch starts, and admit only students who show they can succeed in sales. That is why we guarantee job placement for the students we admit. Past record is no guarantee of future prospects.",
+  },
+  {
+    question: "How does admission work?",
+    answer:
+      "Applicants go through a screening and then a 3-day workshop before the batch starts. We admit only the students who show they are capable of a career in sales.",
+  },
 ];

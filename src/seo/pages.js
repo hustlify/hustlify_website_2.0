@@ -13,7 +13,7 @@ export const PAGES = [
     path: '/about/',
     title: 'About Hustlify | Best Sales Training Institute in Calicut, Kerala',
     description:
-      'Hustlify is the top-rated Sales Training Institute in Calicut, Kerala. Learn high-ticket closing, advanced sales techniques, and get guaranteed job placement with our 4-month practical training program.',
+      'Hustlify is the top-rated Sales Training Institute in Calicut, Kerala. 4-month practical program with guaranteed job placement for students who pass our screening and 3-day workshop.',
   },
   {
     path: '/courses/',

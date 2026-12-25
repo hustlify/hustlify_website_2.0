@@ -92,7 +92,7 @@ function SalesTrainingCompanies() {
 
         <h3>Does Hustlify offer placement support?</h3>
         <p>
-        Yes. Hustlify provides complete placement assistance, and students pay fees only after getting placed.
+        Yes. Hustlify provides complete placement assistance, and students pay fees only after getting placed. We screen every applicant and run a 3-day workshop before each batch starts, and admit only students who show they can succeed in sales. That is why we guarantee job placement for the students we admit. Past record is no guarantee of future prospects.
         </p>
 
         <h3>How long is the sales training program?</h3>

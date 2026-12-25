@@ -33,7 +33,7 @@
     "@type": "Course",
     "@id": "https://www.hustlify.in/#course",
     "name": "4-Month Sales Training Program",
-    "description": "Master high-ticket closing, communication skills and secure guaranteed job placement.",
+    "description": "Master high-ticket closing and communication skills, with guaranteed job placement for students admitted after our screening and 3-day workshop.",
     "provider": {
       "@id": "https://www.hustlify.in/#organization"
     },
@@ -153,7 +153,7 @@
         "name": "Does Hustlify provide placement support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Hustlify provides full placement support and students can pay fees only after getting a job."
+          "text": "Yes, Hustlify provides full placement support and students can pay fees only after getting a job. We screen every applicant and run a 3-day workshop before each batch starts, and admit only students who show they can succeed in sales. That is why we guarantee job placement for the students we admit. Past record is no guarantee of future prospects."
         }
       },
       {
