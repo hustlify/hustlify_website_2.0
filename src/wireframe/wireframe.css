@@ -1,6 +1,6 @@
 /* Wireframe structure on the preloader's paper. The surface itself is in components/preloader/paper.css. */
-body:has(.wf) { background-color: #faf3e3; }
-.wf { --paper: #faf3e3; --line: #b8aa92; --soft: rgb(42 33 24 / 0.06); --text: #1f1a14; --muted: #4d4437;
+body:has(.wf) { background-color: #fdfaf4; }
+.wf { --sheet: #fdfaf4; --veil: rgb(253 250 244 / 0.6); --paper: #fdfaf4; --line: #cbc1b0; --soft: rgb(42 33 24 / 0.06); --text: #1f1a14; --muted: #4d4437;
   min-height: 100vh; color: var(--text); font: 400 1rem/1.6 system-ui, sans-serif; }
 .wf-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .wf section { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 67px; }
@@ -15,7 +15,7 @@ body:has(.wf) { background-color: #faf3e3; }
 
 .wf .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px;
   border: 1px solid var(--text); background: var(--paper); color: var(--text); font-weight: 600; cursor: pointer; text-align: center; }
-.wf .btn:hover { background: #ebe1cc; }
+.wf .btn:hover { background: #f1eadc; }
 .wf .btn.main { background: var(--text); color: var(--paper); }
 .wf .btn.main:hover { background: #463c30; }
 .wf .btn:disabled { opacity: 0.55; cursor: not-allowed; }
