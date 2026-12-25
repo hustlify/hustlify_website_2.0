@@ -6,6 +6,7 @@ import App from './App.jsx';
 
 export { SITE, PAGES, NOT_FOUND } from './seo/pages';
 export { faqData } from './pages/Home/sections/faqData';
+export { GOOGLE_LISTING } from './seo/googleListing';
 export { NEXT_BATCH } from './seo/nextBatch';
 export { default as schema } from './seo/schema.json';
 

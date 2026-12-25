@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 const dist = path.resolve('dist');
 const server = path.resolve('dist-ssr/entry-server.js');
-const { render, SITE, PAGES, NOT_FOUND, NEXT_BATCH, faqData, schema } = await import(pathToFileURL(server).href);
+const { render, SITE, PAGES, NOT_FOUND, NEXT_BATCH, GOOGLE_LISTING, faqData, schema } = await import(pathToFileURL(server).href);
 
 schema.find((node) => node['@type'] === 'Course').hasCourseInstance.startDate = NEXT_BATCH.iso;
 
@@ -30,7 +30,8 @@ function schemaFor(page) {
   }
   if (page.path === '/about/') {
     Object.assign(graph.find((node) => node['@type'] === 'LocalBusiness'), {
-      geo: { '@type': 'GeoCoordinates', latitude: '11.2560', longitude: '75.7765' },
+      geo: { '@type': 'GeoCoordinates', latitude: GOOGLE_LISTING.latitude, longitude: GOOGLE_LISTING.longitude },
+      hasMap: GOOGLE_LISTING.url,
       openingHours: 'Mo-Sa 10:00-18:00',
     });
   }

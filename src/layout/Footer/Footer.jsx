@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { GOOGLE_LISTING } from "../../seo/googleListing";
 import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
@@ -29,6 +30,12 @@ const Footer = () => {
         <Link to="/resources/" className="hover:text-yellow-200 transition">Resources</Link>
         <Link to="/sales-training-companies-india/" className="hover:text-yellow-200 transition">Sales Training Companies in India</Link>
       </nav>
+      <p className="text-sm text-white/90 mb-2">
+        <a href={GOOGLE_LISTING.url} target="_blank" rel="noopener noreferrer" className="hover:text-yellow-200 transition">
+          <span className="text-yellow-300" aria-hidden="true">★★★★★</span>{" "}
+          {`Rated ${GOOGLE_LISTING.rating} out of 5 from ${GOOGLE_LISTING.reviews} Google reviews`}
+        </a>
+      </p>
       <p className="text-sm text-white/70 mb-6">Past record is no guarantee of future prospects.</p>
       <p className="text-sm text-white/90">
         Copyright © 2025 <span className="font-semibold">Hustlify</span>, Ltd. All Rights Reserved.
