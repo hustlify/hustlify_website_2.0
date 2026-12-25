@@ -391,3 +391,103 @@ export const shout = (px, word) => sheet(px, 0.7, (c) => {
   c.scale(k, 1);
   c.fillText(word, 16, 640);
 });
+
+// A live call, written out big. Every word is lit on its own as it is said, so
+// this also returns where each one sits, in the same 1000-unit space.
+const CALL = [
+  '“Hello! Is this a', '*good *time to talk?”', '“What do you need', '*most right now?”',
+  '“I hear you. *Tell', '*me *more about that.”', '“So if we fix this,', 'are you *ready *to *start?”',
+];
+export function callWords(px) {
+  const words = [];
+  const drawing = sheet(px, 1, (c) => {
+    const size = 74;
+    CALL.forEach((row, i) => {
+      const y = 330 + i * 86;
+      let x = 90;
+      row.split(' ').forEach((raw) => {
+        const word = raw.replace('*', '');
+        text(c, word, x, y, size);
+        c.font = `${size}px ${TYPE}`;
+        const w = c.measureText(word).width;
+        words.push({ x: x - 6, y: y - 64, w: w + 12, h: 84, marked: raw !== word });
+        x += w + 28;
+      });
+    });
+  });
+  return { drawing, words };
+}
+
+// The form around the call.
+export function leadForm(px) {
+  const r = random(17);
+  return sheet(px, 1, (c) => {
+    c.fillRect(70, 60, 860, 92);
+    c.fillStyle = '#000';
+    text(c, 'LIVE LEAD', 92, 130, 72, BLACK);
+    text(c, 'THIS ONE IS REAL', 590, 118, 32, BLACK);
+    c.fillStyle = '#fff';
+    ['New', 'Called', 'Meeting', 'Closed'].forEach((t, i) => {
+      const x = 74 + i * 216;
+      c.lineWidth = 5;
+      c.strokeRect(x, 178, 38, 38);
+      text(c, t, x + 52, 208, 34);
+      if (i < 2) line(c, [[x + 4, 196], [x + 17, 212], [x + 46, 164]], 9);
+    });
+    line(c, [[70, 240], [930, 242]], 5);
+    for (let i = 0; i < 8; i += 1) line(c, [[70, 352 + i * 86], [930, 353 + i * 86]], 1.6);
+    line(c, [[70, 60], [70, 975]], 5);
+    line(c, [[930, 60], [930, 975]], 5);
+    for (let i = 0; i < 46; i += 1) c.fillRect(945 + r() * 6, 170 + i * 17, 8 + r() * 30, 5);
+  });
+}
+
+export function marker(px) {
+  const r = random(53);
+  return sheet(px, 0.4, (c) => brush(c, 60, 50, 870, 300, 0.01, r));
+}
+
+const fit = (c, value, x, y, size, width, font) => {
+  c.save();
+  c.font = `${size}px ${font}`;
+  c.translate(x, y);
+  c.scale(width / c.measureText(value).width, 1);
+  c.fillText(value, 0, 0);
+  c.restore();
+};
+
+// The last poster. The gap in the middle is where the stamp lands.
+export function finale(px) {
+  return sheet(px, 1.15, (c) => {
+    fit(c, '“HELLO”', 60, 330, 330, 880, TALL);
+    c.fillRect(60, 362, 880, 14);
+    ['ask', 'listen', 'show', 'answer', 'ask for the sale'].forEach((t, i) => {
+      text(c, t, [66, 190, 360, 510, 690][i], 420, 33);
+    });
+    // A telephone cord runs from the first word to the last.
+    c.lineWidth = 7;
+    c.beginPath();
+    for (let a = 0; a < 200; a += 0.25) {
+      const u = a / 200;
+      const x = 80 + u * 840 + Math.cos(a) * 15;
+      const y = 482 + Math.sin(u * Math.PI * 2) * 20 + Math.sin(a) * 19;
+      if (a) c.lineTo(x, y);
+      else c.moveTo(x, y);
+    }
+    c.stroke();
+    c.fillRect(60, 880, 880, 14);
+    text(c, 'NEXT BATCH', 62, 940, 38, BLACK);
+    text(c, 'Kozhikode (Calicut)', 560, 938, 34);
+    fit(c, NEXT_BATCH.label.toUpperCase(), 60, 1122, 176, 880, TALL);
+  });
+}
+
+export function stamp(px) {
+  return sheet(px, 0.46, (c) => {
+    c.lineWidth = 26;
+    c.strokeRect(34, 34, 932, 392);
+    c.lineWidth = 7;
+    c.strokeRect(64, 64, 872, 332);
+    fit(c, 'PAID', 110, 374, 330, 780, TALL);
+  });
+}

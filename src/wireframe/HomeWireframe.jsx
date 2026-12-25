@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { faqData } from '../pages/Home/sections/faqData';
 import { GOOGLE_LISTING } from '../seo/googleListing';
 import ContactForm from './ContactForm';
+import { NEXT_BATCH } from '../seo/nextBatch';
 import ProgramFlight from './flight/ProgramFlight';
 import { ADMISSION, FACTS, NAV, PHONE, PROGRAM, REASONS, SKILLS, SOCIAL, STORY, VIDEOS } from './content';
 
@@ -83,20 +84,11 @@ function Program() {
       <ProgramFlight
         title="The 4-month program"
         lead="Two months in the classroom, then two months selling for real companies."
-        stages={PROGRAM.slice(0, 2)}
-      />
-      <div className="wf-in">
-        <div className="pair">
-          {PROGRAM.slice(2).map((item) => (
-            <div key={item.name} className="panel">
-              <p className="muted">{item.name}</p>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))}
-        </div>
-        <Link to="/courses/" className="btn main">Full course details</Link>
-      </div>
+        stages={PROGRAM}
+      >
+        <a href="#contact" className="btn main">Apply for {NEXT_BATCH.label}</a>
+        <Link to="/courses/" className="btn">Full course details</Link>
+      </ProgramFlight>
     </section>
   );
 }

@@ -3,9 +3,9 @@ import './flight.css';
 
 const HEADER = 69;
 
-// Scroll-driven version of the first two program stages. The words are plain
+// Scroll-driven version of the four program stages. The words are plain
 // HTML; the canvas behind them is decoration and loads only when it is near.
-export default function ProgramFlight({ title, lead, stages }) {
+export default function ProgramFlight({ title, lead, stages, children }) {
   const root = useRef(null);
   const canvas = useRef(null);
   const [stage, setStage] = useState(0);
@@ -67,6 +67,12 @@ export default function ProgramFlight({ title, lead, stages }) {
     };
   }, []);
 
+  // Someone tabbing to the buttons should also see the slip they are on.
+  const reveal = () => {
+    if (stage === stages.length || !canvas.current.classList.contains('ready')) return;
+    window.scrollTo(0, root.current.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
+  };
+
   return (
     <div ref={root} className={failed ? 'flight still' : 'flight'}>
       <div className="flight-stage">
@@ -81,6 +87,7 @@ export default function ProgramFlight({ title, lead, stages }) {
               <p className="when">{item.name}</p>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
+              {i === stages.length - 1 && <div className="act" onFocus={reveal}>{children}</div>}
             </div>
           ))}
         </div>

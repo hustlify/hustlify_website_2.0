@@ -58,9 +58,7 @@ body:has(.wf) { background-color: #fdfaf4; }
 .wf .card .body p { margin-bottom: 16px; }
 .wf .plain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
 
-.wf .program { padding-top: 0; }
-.wf .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 72px 0 28px; }
-.wf .panel { border: 1px solid var(--line); padding: 28px; }
+.wf .program { padding: 0; }
 
 .wf .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: s; margin-bottom: 32px; }
 .wf .steps li { border-top: 2px solid var(--text); padding-top: 14px; counter-increment: s; }
@@ -94,7 +92,7 @@ body:has(.wf) { background-color: #fdfaf4; }
   .wf .facts, .wf .plain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wf .facts > div:nth-child(odd) { border-left: 0; }
   .wf .facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .wf .grid3, .wf .steps, .wf .pair { grid-template-columns: minmax(0, 1fr); }
+  .wf .grid3, .wf .steps { grid-template-columns: minmax(0, 1fr); }
   .wf .hero .split { grid-template-rows: auto minmax(0, 1fr); }
   .wf .hero .box { min-height: 160px; max-height: none; }
 }

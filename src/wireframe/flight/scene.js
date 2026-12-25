@@ -1,6 +1,7 @@
 // A camera flight through printed paper. Scroll sets the position; the camera
 // eases after it. World: the floor is the program sheet, the far wall is where
-// training pages flick past, and the telephone handset hangs between them.
+// training pages flick past, and the telephone handset hangs between them. Its
+// cord runs off to the left, to a live lead sheet and the closing poster.
 import {
   BufferGeometry, CanvasTexture, Color, CylinderGeometry, DataTexture, DoubleSide, Group,
   LinearFilter, LinearMipmapLinearFilter, Mesh, NoColorSpace, PerspectiveCamera, PlaneGeometry, QuadraticBezierCurve3,
@@ -21,7 +22,11 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const whip = (t) => (t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2);
 const linear = (t) => t;
 
-// t, camera position, look-at point, roll in degrees, easing into this key.
+// Where the flight ends. Months 1-2 finish at 1, the closing poster at 2.
+const END = 2;
+
+// t, camera position, look-at point, roll in degrees, easing into this key,
+// how much further back to stand on a tall screen, and how much lower to look.
 const PATH = [
   [0.0, [0.6, 21, 2.2], [0.4, 0, -1.2], 0, linear],
   [0.07, [0.6, 20, 2.2], [0.4, 0, -1.2], -1, linear],
@@ -30,7 +35,13 @@ const PATH = [
   [0.53, [0.4, 2.3, 5.2], [0.9, 5.4, -16], 7, whip],
   [0.79, [0.9, 2.5, 4.5], [0.9, 5.7, -16], 4, linear],
   [0.9, [2.0, 11.8, 1.6], [0.5, 3.0, -4.6], -12, whip],
-  [1.0, [1.7, 11.0, 0.9], [0.3, 3.0, -4.9], -16, linear],
+  [1.02, [1.7, 11.0, 0.9], [0.3, 3.0, -4.9], -16, linear],
+  [1.14, [-9.5, 3.6, -3.4], [-17, 0, -5.4], 16, whip],
+  [1.27, [-20, 3.3, -3.6], [-27.5, 0, -6], -9, linear],
+  [1.39, [-36, 12, 1.6], [-36.4, 0, -4.4], -9, smooth, 1.75],
+  [1.65, [-35, 11.6, 10.4], [-35.6, 0, 4.4], 6, linear, 1.75],
+  [1.76, [-33.6, 6.2, -5], [-33.6, 8.6, -30], 4, whip, 1.5, 5.4],
+  [2.0, [-33.6, 7.2, -8], [-33.6, 8.9, -30], -2, linear, 1.6, 5.4],
 ];
 
 const PLATE_VERTEX = `
@@ -129,6 +140,25 @@ function coil(path, turns, radius, thick) {
   return new TubeGeometry(new CatmullRomCurve3(points), steps, thick, 5);
 }
 
+// The long run of cord along the floor. Evenly spaced already, so the slow
+// arc-length lookup is skipped.
+function floorCord(points) {
+  const path = new CatmullRomCurve3(points);
+  const turns = 380;
+  const loops = path.getSpacedPoints(turns * 10).map((p, i) => {
+    const a = (i / 10) * Math.PI * 2;
+    const q = path.getTangent(i / (turns * 10));
+    p.x += Math.cos(a) * 0.17 * -q.z;
+    p.z += Math.cos(a) * 0.17 * q.x;
+    p.y += Math.sin(a) * 0.17;
+    return p;
+  });
+  const curve = new CatmullRomCurve3(loops);
+  curve.getPointAt = curve.getPoint;
+  curve.getTangentAt = curve.getTangent;
+  return new TubeGeometry(curve, turns * 10, 0.055, 5);
+}
+
 function handset(ink, dots) {
   const group = new Group();
   const add = (geometry, x, y, z, material = ink) => {
@@ -205,8 +235,16 @@ export async function createFlight(canvas, { onStage }) {
     return t;
   };
 
+  // Each place is its own group, so what is out of sight costs nothing.
+  const opening = new Group();
+  const road = new Group();
+  const closing = new Group();
+  scene.add(opening, road, closing);
+  let place = opening;
+
+  // `cut` prints only part of a drawing: [x, y, w, h] in its 1000 units.
   const plate = (map, w, h, order, options = {}) => {
-    const { color = INK, rough = 0.55, dirt = 1, opacity = 1, reveal = 1, blur = 0, density = 7 } = options;
+    const { cut, color = INK, rough = 0.55, dirt = 1, opacity = 1, reveal = 1, blur = 0, density = 7 } = options;
     const material = new ShaderMaterial({
       vertexShader: PLATE_VERTEX,
       fragmentShader: PLATE_FRAGMENT,
@@ -221,10 +259,14 @@ export async function createFlight(canvas, { onStage }) {
         opacity: { value: opacity }, rough: { value: rough }, dirt: { value: dirt }, reveal: { value: reveal }, blur: { value: blur },
       },
     });
-    const m = new Mesh(new PlaneGeometry(w, h), material);
+    const m = new Mesh(cut ? new PlaneGeometry((w * cut[2]) / 1000, (h * cut[3]) / 1000) : new PlaneGeometry(w, h), material);
+    if (cut) {
+      const { uv } = m.geometry.attributes;
+      for (let i = 0; i < uv.count; i += 1) uv.setXY(i, (cut[0] + uv.getX(i) * cut[2]) / 1000, 1 - (cut[1] + (1 - uv.getY(i)) * cut[3]) / 1000);
+    }
     m.renderOrder = order;
     trash.push(material, m.geometry);
-    scene.add(m);
+    place.add(m);
     return m;
   };
   const flat = (m, x, z, turn = 0) => {
@@ -237,7 +279,8 @@ export async function createFlight(canvas, { onStage }) {
   const wingArt = await print(art.wings(mid, logo));
 
   // Floor. A blank sheet hides the wall's paint where the two meet.
-  flat(plate(await print(art.floorPaint(mid)), 26, 26, 2, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 }), 0.3, 0.6);
+  const floorArt = await print(art.floorPaint(mid));
+  flat(plate(floorArt, 26, 26, 2, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 }), 0.3, 0.6);
   const poleShade = flat(plate(poleArt, 17, 22, 3, { color: SHADE, opacity: 0.62, rough: 0.3, dirt: 0 }), 6.6, -1.5, -0.5);
   const wingShade = flat(plate(wingArt, 19, 10.26, 3, { color: SHADE, opacity: 0.6, rough: 0.3, dirt: 0 }), -4.4, -5.4, 0.2);
   const page = flat(plate(await print(art.programSheet(big)), 24, 24, 4, { density: 9 }), 0, 0.6);
@@ -252,7 +295,8 @@ export async function createFlight(canvas, { onStage }) {
   }
 
   // Wall.
-  const wall = plate(await print(art.wallPaint(mid)), 46, 27.6, 1, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 });
+  const wallArt = await print(art.wallPaint(mid));
+  const wall = plate(wallArt, 46, 27.6, 1, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 });
   wall.position.set(1.5, 11, -16);
   const pages = [];
   for (const [i, draw] of art.WALL_PAGES.entries()) {
@@ -278,9 +322,55 @@ export async function createFlight(canvas, { onStage }) {
   const post = flat(plate(poleArt, 13, 16.9, 20, { rough: 0.3, dirt: 0 }), 6.4, 1.2, -0.42);
   post.position.y = 9.5;
 
+  // Months 3-4. The cord crosses the floor like a road, then a live lead sheet.
+  place = road;
+  phone.position.set(2.0, 13.4, -3.2);
+  phone.rotation.z = -0.05;
+  phone.updateMatrixWorld(true);
+  const plug = phone.children[0].localToWorld(new Vector3(-10, -4.72, 3.4));
+  const cord = new Mesh(floorCord([
+    plug, new Vector3(-13.5, 0.1, -4.2), new Vector3(-19, 0.1, -6.6), new Vector3(-25, 0.1, -5),
+    new Vector3(-30, 0.1, -11), new Vector3(-37, 0.1, -12.6), new Vector3(-43, 0.1, -10), new Vector3(-52, 0.1, -14), new Vector3(-66, 0.1, -11), new Vector3(-84, 0.1, -20),
+  ]), ink);
+  cord.renderOrder = 10;
+  road.add(cord);
+  trash.push(cord.geometry);
+  flat(plate(floorArt, 24, 24, 2, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 }), -21, -6, 1.2);
+  flat(plate(poleArt, 17, 22, 3, { color: SHADE, opacity: 0.62, rough: 0.3, dirt: 0 }), -21, -1, 1.1);
+  flat(plate(await print(art.shout(mid, 'INBOUND')), 6.6, 4.62, 4), -15.6, -10.6, Math.PI / 2);
+  flat(plate(await print(art.shout(mid, 'OUTBOUND')), 6.6, 4.62, 4), -21.6, -11.6, Math.PI / 2);
+  const SHEET = [-34, 1];
+  flat(plate(floorArt, 26, 26, 2, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 }), SHEET[0] - 17, SHEET[1] + 6, Math.PI);
+  flat(plate(wingArt, 19, 10.26, 3, { color: SHADE, opacity: 0.5, rough: 0.3, dirt: 0 }), SHEET[0] + 4, SHEET[1] + 7, -0.3);
+  flat(plate(await print(art.leadForm(big)), 20, 20, 4, { density: 9 }), ...SHEET);
+  const call = art.callWords(big);
+  const callArt = await print(call.drawing);
+  const markerArt = await print(art.marker(512));
+  flat(plate(callArt, 20, 20, 6, { color: SHADE, density: 9 }), ...SHEET);
+  const spoken = call.words.map(({ x, y, w, h, marked }) => {
+    const cx = SHEET[0] - 10 + (x + w / 2) / 50;
+    const cz = SHEET[1] - 10 + (y + h / 2) / 50;
+    const said = flat(plate(callArt, 20, 20, 7, { cut: [x, y, w, h], density: 9 }), cx, cz);
+    const swipe = marked ? flat(plate(markerArt, (w + 26) / 50, (h + 8) / 50, 5, { color: GOLD, dirt: 0.4 }), cx, cz) : null;
+    return { said, swipe, left: cx - (w + 26) / 100, wide: (w + 26) / 50 };
+  });
+
+  // Closing.
+  place = closing;
+  const lastPaint = plate(wallArt, 50, 30, 1, { color: GOLD, rough: 0.9, dirt: 0.5, density: 4 });
+  lastPaint.position.set(-34, 8, -30);
+  lastPaint.rotation.z = Math.PI;
+  const lastWing = plate(wingArt, 24, 12.96, 2, { color: SHADE, opacity: 0.55, rough: 0.3, dirt: 0 });
+  lastWing.position.set(-30, 14, -30);
+  lastWing.rotation.z = 0.2;
+  const poster = plate(await print(art.finale(big)), 14.4, 16.56, 3, { density: 9 });
+  poster.position.set(-33.4, 8.8, -30);
+  const paid = plate(await print(art.stamp(mid)), 12.4, 5.7, 12, { color: RED, rough: 0.8 });
+
   const pos = new Vector3();
   const look = new Vector3();
   const from = new Vector3();
+  let portrait = false;
   let shiftX = 0;
   let shiftY = 0;
   let target = 0;
@@ -294,18 +384,30 @@ export async function createFlight(canvas, { onStage }) {
   function pose(t, time) {
     let i = 1;
     while (i < PATH.length - 1 && t > PATH[i][0]) i += 1;
-    const [t0, p0, l0, r0] = PATH[i - 1];
-    const [t1, p1, l1, r1, ease] = PATH[i];
+    const [t0, p0, l0, r0, , far0 = 1, low0 = 0] = PATH[i - 1];
+    const [t1, p1, l1, r1, ease, far1 = 1, low1 = 0] = PATH[i];
     const k = ease(span(t, t0, t1));
     pos.fromArray(p0).lerp(from.fromArray(p1), k);
     look.fromArray(l0).lerp(from.fromArray(l1), k);
+    if (portrait) {
+      pos.sub(look).multiplyScalar(far0 + (far1 - far0) * k).add(look);
+      look.y -= low0 + (low1 - low0) * k;
+      look.x += 1.6 * smooth(span(t, 1.27, 1.39)) * (1 - smooth(span(t, 1.65, 1.76)));
+    }
+    // The stamp lands hard enough to shake the camera.
+    const hit = span(t, 1.85, 1.91);
+    const jolt = hit > 0 ? Math.sin(hit * 26) * (1 - hit) ** 2 : 0;
     // A hand-held drift keeps the still moments alive.
     pos.x += Math.sin(time * 0.5) * 0.05;
     pos.y += Math.sin(time * 0.37 + 1) * 0.04;
     camera.position.copy(pos);
     camera.up.set(0, 1, 0);
     camera.lookAt(look);
-    camera.rotateZ(((r0 + (r1 - r0) * k) * Math.PI) / 180);
+    camera.rotateZ(((r0 + (r1 - r0) * k + jolt * 2.2) * Math.PI) / 180);
+
+    opening.visible = t < 1.2;
+    road.visible = t > 0.8 && t < 1.8;
+    closing.visible = t > 1.6;
 
     building.material.uniforms.reveal.value = span(t, 0.1, 0.27);
     backing.material.uniforms.reveal.value = building.material.uniforms.reveal.value;
@@ -313,16 +415,46 @@ export async function createFlight(canvas, { onStage }) {
     page.material.uniforms.reveal.value = clear;
     wingShade.material.uniforms.opacity.value = 0.6 * (0.4 + clear * 0.6);
     poleShade.position.x = 6.6 + t * 1.2;
+    wall.material.uniforms.reveal.value = 1 - span(t, 1.02, 1.07);
     const near = Math.abs(pos.y - post.position.y);
     post.material.uniforms.blur.value = 0.002 + 0.05 * (1 - span(near, 2, 11));
     post.visible = t < 0.3;
 
     const drop = span(t, 0.475, 0.575);
     const settle = Math.exp(-drop * 4.2) * Math.cos(drop * 9);
-    phone.visible = t > 0.475;
-    phone.position.set(2.0, 13.4 + 11 * settle * (1 - drop), -3.2);
-    phone.rotation.z = Math.sin(time * 0.9) * 0.018 + 0.34 * settle * (1 - drop) - 0.05;
-    phone.rotation.y = Math.sin(time * 0.43) * 0.07;
+    if (t < 1.4) {
+      // It stops swaying as the camera leaves, so the two cords stay joined.
+      const sway = 1 - smooth(span(t, 0.96, 1.03));
+      phone.visible = t > 0.475 && t < 1.25;
+      phone.position.set(2.0, 13.4 + 11 * settle * (1 - drop), -3.2);
+      phone.rotation.z = Math.sin(time * 0.9) * 0.018 * sway + 0.34 * settle * (1 - drop) - 0.05;
+      phone.rotation.y = Math.sin(time * 0.43) * 0.07 * sway;
+    } else {
+      // The call is over: the handset is hauled up out of the way.
+      const lift = span(t, 1.76, 1.86);
+      phone.visible = t > 1.66 && lift < 1;
+      phone.position.set(portrait ? -32.4 : -30.6, 17.2 + 16 * lift * lift, -15);
+      phone.rotation.z = Math.sin(time * 0.9) * 0.03 + 0.12;
+      phone.rotation.y = 0.5 + lift * 0.8;
+    }
+
+    // Said words turn from grey to black; the ones that matter get the marker.
+    const heard = span(t, 1.37, 1.64) * (spoken.length + 1);
+    spoken.forEach(({ said: word, swipe, left, wide }, n) => {
+      const k2 = clamp(heard - n);
+      word.visible = k2 > 0.15;
+      if (!swipe) return;
+      swipe.visible = k2 > 0.02;
+      swipe.scale.x = Math.max(k2, 0.02);
+      swipe.position.x = left + (wide * swipe.scale.x) / 2;
+    });
+
+    const slam = span(t, 1.82, 1.85);
+    paid.visible = slam > 0;
+    paid.scale.setScalar(1 + 1.9 * (1 - slam) ** 2);
+    paid.material.uniforms.opacity.value = 0.25 + 0.75 * slam;
+    paid.rotation.z = 0.13 + 0.25 * (1 - slam);
+    paid.position.set(-33.3 + jolt * 0.2, 7.2, -29.9);
 
     const shown = t < 0.47 || t > 0.86 ? -1 : Math.min(pages.length - 1, Math.floor(span(t, 0.5, 0.8) * pages.length));
     pages.forEach((m, n) => { m.visible = n === shown; });
@@ -345,7 +477,7 @@ export async function createFlight(canvas, { onStage }) {
     }
     pose(now, ms / 1000);
     renderer.render(scene, camera);
-    const next = now < 0.05 ? 0 : now < 0.475 ? 1 : 2;
+    const next = now < 0.05 ? 0 : now < 0.475 ? 1 : now < 1.07 ? 2 : now < 1.7 ? 3 : 4;
     if (next !== stage) {
       stage = next;
       onStage(next);
@@ -361,7 +493,8 @@ export async function createFlight(canvas, { onStage }) {
   renderer.compile(scene, camera);
 
   return {
-    set(t) { target = t; },
+    // `p` runs from 0 at the top of the section to 1 at the end.
+    set(p) { target = p * END; },
     play(on) {
       if (on === running) return;
       running = on;
@@ -373,6 +506,7 @@ export async function createFlight(canvas, { onStage }) {
     },
     size(w, h) {
       const tall = w / h < 0.9;
+      portrait = tall;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
