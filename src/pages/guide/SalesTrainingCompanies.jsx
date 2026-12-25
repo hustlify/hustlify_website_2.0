@@ -47,7 +47,7 @@ function SalesTrainingCompanies() {
 
         <img 
           src="/hust.jpg" 
-          alt="Students practicing sales techniques in a professional classroom environment at Hustlify Sales School" 
+          alt="Hustlify Sales School logo" 
           width="800" 
           height="450"
         />
