@@ -40,8 +40,6 @@
     "hasCourseInstance": {
       "@type": "CourseInstance",
       "courseMode": "Offline",
-      "startDate": "2025-10-01",
-      "endDate": "2026-01-31",
       "location": {
         "@type": "Place",
         "name": "Hustlify Sales School",
@@ -61,6 +59,11 @@
         "price": "0",
         "availability": "https://schema.org/InStock",
         "description": "Pay fees only after placement."
+      },
+      "courseSchedule": {
+        "@type": "Schedule",
+        "repeatFrequency": "Monthly",
+        "repeatCount": 4
       }
     }
   },

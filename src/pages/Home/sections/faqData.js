@@ -1,4 +1,6 @@
 // Shown in the homepage FAQ and in its structured data.
+import { NEXT_BATCH } from "../../../seo/nextBatch";
+
 export const faqData = [
   {
     question: "Is this program suitable for complete beginners?",
@@ -29,5 +31,9 @@ export const faqData = [
     question: "How does admission work?",
     answer:
       "Applicants go through a screening and then a 3-day workshop before the batch starts. We admit only the students who show they are capable of a career in sales.",
+  },
+  {
+    question: "When does the next batch start?",
+    answer: `The next 4-month batch starts in ${NEXT_BATCH.label} at our Kozhikode (Calicut) campus. The screening and 3-day workshop take place before the batch starts, so apply early.`,
   },
 ];

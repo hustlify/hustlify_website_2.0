@@ -6,7 +6,9 @@ import { pathToFileURL } from 'node:url';
 
 const dist = path.resolve('dist');
 const server = path.resolve('dist-ssr/entry-server.js');
-const { render, SITE, PAGES, NOT_FOUND, faqData, schema } = await import(pathToFileURL(server).href);
+const { render, SITE, PAGES, NOT_FOUND, NEXT_BATCH, faqData, schema } = await import(pathToFileURL(server).href);
+
+schema.find((node) => node['@type'] === 'Course').hasCourseInstance.startDate = NEXT_BATCH.iso;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const ofType = (...types) => schema.filter((node) => types.includes(node['@type']));
