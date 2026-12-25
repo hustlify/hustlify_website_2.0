@@ -1,0 +1,348 @@
+/* Full-screen loading layer: cream rice paper, like the rest of the site. */
+.root {
+  --ink: #1f1a14;
+  --red: #d2261c;
+  --yellow: #f4d81c;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: var(--ink);
+  transition:
+    opacity 900ms ease,
+    filter 900ms ease,
+    transform 900ms ease;
+}
+
+/* Exit: the whole sheet dissolves out of focus. */
+.exiting {
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(1.04);
+}
+
+/* Reduced motion: no blur or scale, just a short fade. */
+.fading {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+/* Red flash frame with cream type, dropped in between regular cuts. */
+.inverted {
+  --ink: #faf3e3;
+  background-color: var(--red);
+}
+
+/* Soft vignette and a slight warm-grey cast, as on the reference footage. */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgb(42 33 24 / 0.24) 100%),
+    rgb(120 110 95 / 0.06);
+}
+
+/* Film grain that jitters every few frames. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 400ms steps(1) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* The row that holds the locked centre word. Everything else hangs off it. */
+.row {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: clamp(0.5rem, 1.4vw, 1.25rem);
+}
+
+.left {
+  justify-self: end;
+}
+
+.right {
+  justify-self: start;
+}
+
+/* The highlight: same place on every cut, only its typeface changes. */
+.highlight {
+  background: var(--yellow);
+  color: #1f1a14;
+  padding: 0.08em 0.32em 0.1em;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  /* A tiny punch on every cut, scaled about its own centre so it stays put. */
+  animation: punch 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.highlightRed {
+  background: var(--red);
+  color: #faf3e3;
+}
+
+@keyframes punch {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.word {
+  display: inline-block;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.red {
+  color: var(--red);
+}
+
+/* On the red flash frame, red words flip to the yellow so they still read. */
+.inverted .red {
+  color: var(--yellow);
+}
+
+.above,
+.below {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+
+.above {
+  bottom: calc(100% + 0.35em);
+}
+
+.below {
+  top: calc(100% + 0.35em);
+}
+
+.giantTop,
+.giantBottom {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+/* Pulled tight to the centre row so the huge words bleed off the screen. */
+.giantTop {
+  bottom: calc(100% - 0.12em);
+}
+
+.giantBottom {
+  top: calc(100% - 0.08em);
+}
+
+/* Blurred filler columns, the "body copy" texture of the reference. */
+.copy {
+  position: absolute;
+  width: min(30vw, 22rem);
+  font-family: var(--mc-playfair), serif;
+  font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+  line-height: 1.35;
+  opacity: 0.55;
+  --rest-blur: 0.7px;
+}
+
+.copyLeft {
+  right: calc(50% + 6rem);
+  top: calc(100% + 2.6rem);
+  text-align: right;
+}
+
+.copyRight {
+  left: calc(50% + 6rem);
+  top: calc(100% + 2.6rem);
+}
+
+.copyBelow {
+  left: 50%;
+  translate: -50% 0;
+  top: calc(100% + 3.2rem);
+  text-align: center;
+  width: min(60vw, 36rem);
+}
+
+/* Horizontal smear on fast words: stacked offset ghosts read as motion blur. */
+.smear {
+  text-shadow:
+    0.08em 0 0.06em color-mix(in srgb, currentColor 30%, transparent),
+    -0.08em 0 0.06em color-mix(in srgb, currentColor 30%, transparent),
+    0.18em 0 0.12em color-mix(in srgb, currentColor 13%, transparent),
+    -0.18em 0 0.12em color-mix(in srgb, currentColor 13%, transparent);
+}
+
+/* Giant words get a red chromatic fringe on top of the smear. */
+.giant {
+  text-shadow:
+    0.03em 0 0 rgb(210 38 28 / 0.5),
+    -0.02em 0 0.02em rgb(40 70 140 / 0.18),
+    0.08em 0 0.06em color-mix(in srgb, currentColor 25%, transparent),
+    -0.08em 0 0.06em color-mix(in srgb, currentColor 25%, transparent);
+}
+
+/*
+ * Every word around the centre drifts during its cut, in opposite directions
+ * on each side, while racking into focus from a blur. --cut is the cut's
+ * length; --rest-blur is the softness a word settles at.
+ */
+.driftA {
+  animation:
+    driftA var(--cut, 150ms) linear both,
+    focus calc(var(--cut, 150ms) * 0.6) ease-out both;
+}
+
+.driftB {
+  animation:
+    driftB var(--cut, 150ms) linear both,
+    focus calc(var(--cut, 150ms) * 0.6) ease-out both;
+}
+
+.push {
+  animation:
+    push var(--cut, 150ms) linear both,
+    focus calc(var(--cut, 150ms) * 0.7) ease-out both;
+}
+
+/* Whip cuts: words fly in from the side, heavily motion-blurred. */
+.whip .driftA {
+  animation: whipA var(--cut, 150ms) cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+.whip .driftB {
+  animation: whipB var(--cut, 150ms) cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+.whip .push {
+  animation: whipA var(--cut, 150ms) cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+@keyframes focus {
+  from {
+    filter: blur(9px);
+  }
+  to {
+    filter: blur(var(--rest-blur, 0px));
+  }
+}
+
+@keyframes driftA {
+  from {
+    transform: translateX(14px);
+  }
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes driftB {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes push {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes whipA {
+  from {
+    transform: translateX(-120px) scaleX(1.25);
+    filter: blur(14px);
+  }
+  55% {
+    filter: blur(var(--rest-blur, 0px));
+  }
+  to {
+    transform: translateX(10px) scaleX(1);
+    filter: blur(var(--rest-blur, 0px));
+  }
+}
+
+@keyframes whipB {
+  from {
+    transform: translateX(120px) scaleX(1.25);
+    filter: blur(14px);
+  }
+  55% {
+    filter: blur(var(--rest-blur, 0px));
+  }
+  to {
+    transform: translateX(-10px) scaleX(1);
+    filter: blur(var(--rest-blur, 0px));
+  }
+}
+
+/* The final card racks slowly into focus instead of cutting. */
+.settle .driftA,
+.settle .driftB,
+.settle .push {
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.settle .highlight {
+  animation: settleIn 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes settleIn {
+  from {
+    transform: scale(1.12);
+    filter: blur(8px);
+  }
+  to {
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::before,
+  .highlight,
+  .driftA,
+  .driftB,
+  .push {
+    animation: none !important;
+  }
+  .copy {
+    filter: blur(0.7px);
+  }
+}

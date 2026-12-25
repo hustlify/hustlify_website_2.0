@@ -1,0 +1,178 @@
+/* Fonts used only by the preloader. The files are preloaded in index.html. */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/preloader/playfair.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  src: local('Times New Roman');
+  ascent-override: 97.25%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 111.26%;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/preloader/playfair-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Abril Fatface';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/abril.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Abril Fatface Fallback';
+  src: local('Arial');
+  ascent-override: 102.31%;
+  descent-override: 28.14%;
+  line-gap-override: 0%;
+  size-adjust: 103.41%;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/anton.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Anton Fallback';
+  src: local('Arial');
+  ascent-override: 129.7%;
+  descent-override: 36.29%;
+  line-gap-override: 0%;
+  size-adjust: 90.69%;
+}
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/archivo.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo Black Fallback';
+  src: local('Arial');
+  ascent-override: 70.78%;
+  descent-override: 16.93%;
+  line-gap-override: 0%;
+  size-adjust: 124.05%;
+}
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/bebas.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bebas Neue Fallback';
+  src: local('Arial');
+  ascent-override: 117.32%;
+  descent-override: 39.11%;
+  line-gap-override: 0%;
+  size-adjust: 76.72%;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/preloader/caveat.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat Fallback';
+  src: local('Arial');
+  ascent-override: 124.77%;
+  descent-override: 38.99%;
+  line-gap-override: 0%;
+  size-adjust: 76.94%;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/instrument.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman');
+  ascent-override: 117.94%;
+  descent-override: 36.93%;
+  line-gap-override: 0%;
+  size-adjust: 83.94%;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/instrument-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/pinyon.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pinyon Script Fallback';
+  src: local('Arial');
+  ascent-override: 107.82%;
+  descent-override: 48.0%;
+  line-gap-override: 0%;
+  size-adjust: 80.07%;
+}
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/preloader/special-elite.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Special Elite Fallback';
+  src: local('Arial');
+  ascent-override: 60%;
+  descent-override: 25.33%;
+  line-gap-override: 0%;
+  size-adjust: 117.2%;
+}
+
+.preloader-sheet {
+  --mc-playfair: 'Playfair Display', 'Playfair Display Fallback';
+  --mc-abril: 'Abril Fatface', 'Abril Fatface Fallback';
+  --mc-anton: 'Anton', 'Anton Fallback';
+  --mc-archivo: 'Archivo Black', 'Archivo Black Fallback';
+  --mc-bebas: 'Bebas Neue', 'Bebas Neue Fallback';
+  --mc-caveat: 'Caveat', 'Caveat Fallback';
+  --mc-instrument: 'Instrument Serif', 'Instrument Serif Fallback';
+  --mc-pinyon: 'Pinyon Script', 'Pinyon Script Fallback';
+  --mc-typewriter: 'Special Elite', 'Special Elite Fallback';
+  /* Above every page layer, including the old Courses sections. */
+  z-index: 2000 !important;
+  /* If the script never runs, the page must not stay covered. */
+  animation: preloader-failsafe 0s 12s forwards;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Cream rice-paper surface. */
+.paper {
+  background-color: #faf3e3;
+  background-image: url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
+}
