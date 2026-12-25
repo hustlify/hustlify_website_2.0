@@ -30,7 +30,9 @@ function Header() {
   return (
     <header className="wf-head paper">
       <div className="wf-in">
-        <Link to="/" className="logo">Hustlify Sales School</Link>
+        <Link to="/" className="logo">
+          <img src="/logo-dark.png" alt="Hustlify Sales School" width="327" height="227" />
+        </Link>
         <button type="button" className="btn toggle" aria-expanded={open} aria-controls="wf-nav" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>

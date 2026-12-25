@@ -29,7 +29,8 @@ body:has(.wf) { background-color: #faf3e3; }
 
 .wf-head { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
 .wf-head .wf-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
-.wf-head .logo { border: 1px solid var(--line); padding: 6px 12px; font-weight: 700; text-decoration: none !important; }
+.wf-head .logo { flex: none; }
+.wf-head .logo img { display: block; width: auto; height: 60px; }
 .wf-head nav { display: flex; align-items: center; gap: 28px; }
 .wf-head nav a:not(.btn) { text-decoration: none; padding: 10px 0; }
 .wf-head nav a:not(.btn):hover { text-decoration: underline; }
