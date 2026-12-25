@@ -1,0 +1,44 @@
+/* Cream rice-paper surface, shared by the preloader and the homepage. */
+.paper {
+  background-color: #faf3e3;
+  background-image: url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
+}
+
+/* The preloader's vignette and jittering film grain, held over a whole page.
+   Values match preloader.module.css. */
+.paper-scene::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgb(42 33 24 / 0.24) 100%),
+    rgb(120 110 95 / 0.06);
+}
+
+.paper-scene::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 31;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: paper-grain 400ms steps(1) infinite;
+}
+
+@keyframes paper-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-scene::before {
+    animation: none;
+  }
+}

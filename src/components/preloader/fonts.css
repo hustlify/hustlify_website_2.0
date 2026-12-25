@@ -170,9 +170,3 @@
     visibility: hidden;
   }
 }
-
-/* Cream rice-paper surface. */
-.paper {
-  background-color: #faf3e3;
-  background-image: url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
-}

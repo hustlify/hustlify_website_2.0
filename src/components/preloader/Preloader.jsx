@@ -9,6 +9,7 @@ import {
 } from "./cards";
 import { fontFamily } from "./fonts";
 import "./fonts.css";
+import "./paper.css";
 import styles from "./preloader.module.css";
 
 // Phases: waiting, cutting, final, exiting, fading, done.

@@ -1,6 +1,7 @@
-/* Structure only: greys, borders and spacing. No brand styling until the redesign adds it. */
-.wf { --line: #b5b5b5; --soft: #f2f2f2; --text: #1c1c1c; --muted: #595959;
-  min-height: 100vh; background: #fff; color: var(--text); font: 400 1rem/1.6 system-ui, sans-serif; }
+/* Wireframe structure on the preloader's paper. The surface itself is in components/preloader/paper.css. */
+body:has(.wf) { background-color: #faf3e3; }
+.wf { --paper: #faf3e3; --line: #b8aa92; --soft: rgb(42 33 24 / 0.06); --text: #1f1a14; --muted: #584e41;
+  min-height: 100vh; color: var(--text); font: 400 1rem/1.6 system-ui, sans-serif; }
 .wf-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .wf section { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 67px; }
 .wf h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
@@ -13,20 +14,20 @@
 .wf :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 .wf .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px;
-  border: 1px solid var(--text); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; text-align: center; }
-.wf .btn:hover { background: var(--soft); }
-.wf .btn.main { background: var(--text); color: #fff; }
-.wf .btn.main:hover { background: #444; }
+  border: 1px solid var(--text); background: var(--paper); color: var(--text); font-weight: 600; cursor: pointer; text-align: center; }
+.wf .btn:hover { background: #ebe1cc; }
+.wf .btn.main { background: var(--text); color: var(--paper); }
+.wf .btn.main:hover { background: #463c30; }
 .wf .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .wf .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .wf .box { display: grid; place-items: center; width: 100%; min-height: 140px; padding: 12px; border: 1px solid var(--line); color: var(--muted);
   font-size: 0.875rem; text-align: center;
-  background: linear-gradient(to top right, transparent calc(50% - 0.5px), #d4d4d4, transparent calc(50% + 0.5px)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.5px), #d4d4d4, transparent calc(50% + 0.5px)), var(--soft); }
-.wf .box span { background: #fff; border: 1px solid var(--line); padding: 4px 10px; }
+  background: linear-gradient(to top right, transparent calc(50% - 0.5px), #cfc2ab, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), #cfc2ab, transparent calc(50% + 0.5px)), var(--soft); }
+.wf .box span { background: var(--paper); border: 1px solid var(--line); padding: 4px 10px; }
 
-.wf-head { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.wf-head { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
 .wf-head .wf-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
 .wf-head .logo { border: 1px solid var(--line); padding: 6px 12px; font-weight: 700; text-decoration: none !important; }
 .wf-head nav { display: flex; align-items: center; gap: 28px; }
@@ -55,7 +56,7 @@
 .wf .plain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
 
 .wf .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.wf .tabs .btn[aria-current] { background: var(--text); color: #fff; }
+.wf .tabs .btn[aria-current] { background: var(--text); color: var(--paper); }
 .wf .panel { border: 1px solid var(--line); padding: 28px; }
 .wf .panel .text { min-height: 168px; }
 .wf .panel .box { min-height: 260px; }
@@ -68,7 +69,7 @@
 
 .wf .play { cursor: pointer; aspect-ratio: 16 / 9; }
 .wf .video { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
-.wf-dialog { width: min(900px, calc(100vw - 32px)); margin: auto; padding: 16px; border: 1px solid #1c1c1c; background: #fff; }
+.wf-dialog { width: min(900px, calc(100vw - 32px)); margin: auto; padding: 16px; border: 1px solid #1f1a14; }
 .wf-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .wf-dialog .row { justify-content: flex-end; margin-bottom: 12px; }
 
@@ -79,7 +80,7 @@
 
 .wf form { display: grid; gap: 16px; border: 1px solid var(--line); padding: 24px; }
 .wf label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
-.wf input, .wf select, .wf textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #767676; background: #fff; font: 400 1rem/1.5 inherit; }
+.wf input, .wf select, .wf textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #7a6d5a; background: rgb(255 255 255 / 0.5); font: 400 1rem/1.5 inherit; }
 .wf .contact dt { font-weight: 600; margin-top: 18px; }
 
 .wf-foot { border-top: 1px solid var(--line); padding: 48px 0 104px; }
@@ -101,7 +102,7 @@
   .wf-foot .cols { grid-template-columns: minmax(0, 1fr); }
   .wf-head .toggle { display: inline-flex; }
   .wf-head nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0;
-    padding: 8px 24px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+    padding: 8px 24px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
   .wf-head nav.open { display: flex; }
   .wf-head nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .wf-head nav .btn { margin-top: 16px; }

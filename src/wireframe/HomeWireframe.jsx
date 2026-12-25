@@ -28,7 +28,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
-    <header className="wf-head">
+    <header className="wf-head paper">
       <div className="wf-in">
         <Link to="/" className="logo">Hustlify Sales School</Link>
         <button type="button" className="btn toggle" aria-expanded={open} aria-controls="wf-nav" onClick={() => setOpen(!open)}>
@@ -59,7 +59,7 @@ function StoryVideo() {
       {open && (
         <dialog
           ref={dialog}
-          className="wf-dialog"
+          className="wf-dialog paper"
           aria-label={VIDEOS.story.title}
           onClose={() => setOpen(false)}
           onClick={(event) => event.target === dialog.current && dialog.current.close()}
@@ -161,7 +161,7 @@ function Footer() {
 
 export default function HomeWireframe() {
   return (
-    <div className="wf">
+    <div className="wf paper paper-scene">
       <Header />
       <main>
         <section className="hero">
