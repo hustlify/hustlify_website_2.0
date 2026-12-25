@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { faqData } from '../pages/Home/sections/faqData';
 import { GOOGLE_LISTING } from '../seo/googleListing';
 import ContactForm from './ContactForm';
+import ProgramFlight from './flight/ProgramFlight';
 import { ADMISSION, FACTS, NAV, PHONE, PROGRAM, REASONS, SKILLS, SOCIAL, STORY, VIDEOS } from './content';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -77,34 +78,24 @@ function StoryVideo() {
 }
 
 function Program() {
-  const [step, setStep] = useState(0);
-  const { title, text } = PROGRAM[step];
   return (
-    <section id="program">
+    <section id="program" className="program">
+      <ProgramFlight
+        title="The 4-month program"
+        lead="Two months in the classroom, then two months selling for real companies."
+        stages={PROGRAM.slice(0, 2)}
+      />
       <div className="wf-in">
-        <h2>The 4-month program</h2>
-        <p className="lead">Two months in the classroom, then two months selling for real companies.</p>
-        <div className="tabs">
-          {PROGRAM.map((item, i) => (
-            <button key={item.name} type="button" className="btn" aria-current={i === step ? 'step' : undefined} onClick={() => setStep(i)}>
-              {item.name}
-            </button>
+        <div className="pair">
+          {PROGRAM.slice(2).map((item) => (
+            <div key={item.name} className="panel">
+              <p className="muted">{item.name}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
           ))}
         </div>
-        <div className="panel split">
-          <div>
-            <div className="text" aria-live="polite">
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-            <div className="row">
-              <button type="button" className="btn" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
-              <button type="button" className="btn" disabled={step === PROGRAM.length - 1} onClick={() => setStep(step + 1)}>Next</button>
-              <Link to="/courses/" className="btn main">Full course details</Link>
-            </div>
-          </div>
-          <Box label={`Image: ${title}`} />
-        </div>
+        <Link to="/courses/" className="btn main">Full course details</Link>
       </div>
     </section>
   );

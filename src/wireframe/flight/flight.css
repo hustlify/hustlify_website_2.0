@@ -1,0 +1,40 @@
+/* The scroll length of the flight. The stage stays put while it plays. */
+.flight { position: relative; height: 480vh; }
+.flight-stage { position: sticky; top: 69px; height: calc(100vh - 69px); height: calc(100svh - 69px); overflow: hidden; background: #f3eee5; }
+.flight canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms ease; }
+.flight canvas.ready { opacity: 1; }
+.flight .wf-in { position: relative; display: grid; align-items: center; height: 100%; }
+
+/* Words sit on a slip of paper so they stay readable over the print. */
+.flight .slip { grid-area: 1 / 1; width: min(400px, 100%); padding: 28px; border: 2px solid var(--text); background: var(--paper);
+  opacity: 0; transform: translateY(28px) rotate(-1.2deg); transition: opacity 180ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.flight .slip.on { opacity: 1; transform: none; }
+.flight .slip h2 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); }
+.flight .slip h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.2; margin-bottom: 10px; }
+.flight .when { display: inline-block; margin-bottom: 14px; padding: 4px 10px; background: var(--text); color: var(--paper); font-family: 'Special Elite', monospace; line-height: 1.3; }
+
+@media (max-width: 900px) {
+  .flight .wf-in { align-items: end; padding-bottom: 88px; }
+  .flight .slip { padding: 20px; }
+}
+
+/* No animation: the same words, one after another. */
+.flight.still { height: auto; }
+.flight.still .flight-stage { position: static; height: auto; background: none; }
+.flight.still canvas { display: none; }
+.flight.still .wf-in { gap: 20px; padding-top: 72px; padding-bottom: 72px; }
+.flight.still .slip { grid-area: auto; width: 100%; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .flight { height: auto; }
+  .flight .flight-stage { position: static; height: auto; background: none; }
+  .flight canvas { display: none; }
+  .flight .wf-in { gap: 20px; padding-top: 72px; padding-bottom: 72px; }
+  .flight .slip { grid-area: auto; width: 100%; opacity: 1; transform: none; }
+}
+@media (scripting: none) {
+  .flight { height: auto; }
+  .flight .flight-stage { position: static; height: auto; background: none; }
+  .flight canvas { display: none; }
+  .flight .wf-in { gap: 20px; padding-top: 72px; padding-bottom: 72px; }
+  .flight .slip { grid-area: auto; width: 100%; opacity: 1; transform: none; }
+}
