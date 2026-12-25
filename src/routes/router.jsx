@@ -9,7 +9,7 @@ import HustlifyVision from '../components/resourseform';
 import BlogDetail from '../pages/blog/blogDetail';
 import NotFound from '../pages/NotFound';
 import Seo from '../seo/Seo';
-const Home = lazy(() => import('../pages/Home/Home'));
+const Home = lazy(() => import('../wireframe/HomeWireframe'));
 const About = lazy(() => import('../pages/about/About'));
 const Courses = lazy(() => import('../pages/courses/Courses'));
 const Resources = lazy(() => import('../pages/resource/resourses'));
@@ -26,9 +26,10 @@ function AppRouter() {
       {/* Suspense to handle lazy loading of components */}
       <Suspense fallback={<div className="text-center mt-10 text-gray-500"><LoadingTicker/> </div>}>
         <Routes>
-          {/* 👇 Wrap all pages inside MainLayout */}
-          <Route path="/" element={<MainLayout />}>
-            <Route index element={<Home />} />
+          {/* The redesigned homepage brings its own header and footer */}
+          <Route path="/" element={<Home />} />
+          {/* 👇 Wrap all other pages inside MainLayout */}
+          <Route element={<MainLayout />}>
             <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
            <Route path="/resources" element={<Resources />} />
