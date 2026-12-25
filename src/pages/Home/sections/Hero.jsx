@@ -14,6 +14,8 @@ function getFocus(w, h) {
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
+const TILT_HINT = { ask: "Tap the emblem to tilt it", on: "Tilt your phone" };
+
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
@@ -103,6 +105,7 @@ const Hero = () => {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [tiltState, setTiltState] = useState(null);
   const [videoOpen, setVideoOpen] = useState(false);
 
   useEffect(() => {
@@ -124,6 +127,7 @@ const Hero = () => {
           onProgress: setProgress,
           onReady: () => setReady(true),
           onError: () => setFailed(true),
+          onTiltState: setTiltState,
         });
       })
       .catch(() => setFailed(true));
@@ -228,7 +232,7 @@ const Hero = () => {
         }`}
       >
         <span className="hidden lg:inline">Move your cursor across the emblem</span>
-        <span className="lg:hidden">Tap the emblem</span>
+        <span className="lg:hidden">{TILT_HINT[tiltState] ?? "Tap the emblem"}</span>
       </p>
 
       <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
