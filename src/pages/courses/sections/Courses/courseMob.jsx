@@ -38,7 +38,7 @@ export const MobWorkSection = () => {
   return (
     <div className="mob-work-section">
       <div className="mob-work-section__header-container">
-        <h1 className="mob-work-section__title">Course Structure.</h1>
+        <h2 className="mob-work-section__title">Course Structure.</h2>
       </div>
 
       <div className="mob-work-section__scroll-container">
@@ -54,7 +54,7 @@ export const MobWorkSection = () => {
                 </div>
               ))}
               <div>
-                <h1 className="work-section__heading-style">{item.heading}</h1>
+                <h3 className="work-section__heading-style">{item.heading}</h3>
                 <p
                   className="work-section__para-style"
                   style={{ color: "#696969", fontSize: "20px" }}

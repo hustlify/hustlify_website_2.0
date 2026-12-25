@@ -1,20 +1,17 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": true,
 
   "redirects": [
-    {
-      "source": "/(.*)\\.html",
-      "destination": "/$1",
-      "permanent": true
-    }
-  ],
-
-  "rewrites": [
-    {
-      "source": "/((?!sitemap.xml|robots.txt).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/(.*)\\.html", "destination": "/$1", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/contact/", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us/", "destination": "/#contact", "permanent": true },
+    { "source": "/about-us", "destination": "/about/", "permanent": true },
+    { "source": "/about-us/", "destination": "/about/", "permanent": true },
+    { "source": "/sales-training", "destination": "/courses/", "permanent": true },
+    { "source": "/sales-training/", "destination": "/courses/", "permanent": true }
   ]
 }
-
