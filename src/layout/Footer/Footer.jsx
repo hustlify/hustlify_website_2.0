@@ -28,6 +28,7 @@ const Footer = () => {
         <Link to="/about/" className="hover:text-yellow-200 transition">About</Link>
         <Link to="/courses/" className="hover:text-yellow-200 transition">Courses</Link>
         <Link to="/resources/" className="hover:text-yellow-200 transition">Resources</Link>
+        <Link to="/blog/" className="hover:text-yellow-200 transition">Blog</Link>
         <Link to="/sales-training-companies-india/" className="hover:text-yellow-200 transition">Sales Training Companies in India</Link>
       </nav>
       <p className="text-sm text-white/90 mb-2">
