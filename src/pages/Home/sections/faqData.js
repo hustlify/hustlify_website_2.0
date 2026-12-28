@@ -30,7 +30,7 @@ export const faqData = [
   {
     question: "How does admission work?",
     answer:
-      "Applicants go through a screening and then a 3-day workshop before the batch starts. We admit only the students who show they are capable of a career in sales.",
+      "Applicants go through a screening, a 3-day workshop and then a one-to-one interview. Only those who perform well in the interview too join the batch.",
   },
   {
     question: "When does the next batch start?",

@@ -1,6 +1,6 @@
 // Every file in this folder is one published article: add a file and the build creates its page,
 // blog card, sitemap entry and structured data. Body format: "## " and "### " headings, "- " lists,
-// **bold** and [links](/path/). Separate blocks with a blank line.
+// **bold**, [links](/path/) and "| a | b |" table rows (first row is the header). Separate blocks with a blank line.
 const files = import.meta.glob(['./*.js', '!./index.js'], { eager: true, import: 'default' });
 
 export const ARTICLES = Object.values(files).sort(
