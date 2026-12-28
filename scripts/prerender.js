@@ -16,6 +16,34 @@ const ofType = (...types) => schema.filter((node) => types.includes(node['@type'
 function schemaFor(page) {
   if (page.noindex) return null;
   if (page.path === '/sales-training-companies-india/') return schema;
+  if (page.article) {
+    const url = SITE + page.path;
+    return [
+      ...ofType('EducationalOrganization'),
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: page.article.title,
+        description: page.description,
+        image: `${SITE}/images/hustlify-banner.jpg`,
+        datePublished: page.article.date,
+        dateModified: page.article.updated ?? page.article.date,
+        inLanguage: 'en-IN',
+        author: { '@id': `${SITE}/#organization` },
+        publisher: { '@id': `${SITE}/#organization` },
+        mainEntityOfPage: url,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [['Home', '/'], ['Blog', '/blog/'], [page.article.title, page.path]].map(([name, path], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name,
+          item: SITE + path,
+        })),
+      },
+    ];
+  }
   const graph = structuredClone(ofType('EducationalOrganization', 'Course', 'LocalBusiness', 'Product'));
   if (page.path === '/') {
     const [faq] = structuredClone(ofType('FAQPage'));
@@ -50,7 +78,7 @@ function head(page) {
     page !== NOT_FOUND && `<link rel="canonical" href="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    '<meta property="og:type" content="website" />',
+    `<meta property="og:type" content="${page.article ? 'article' : 'website'}" />`,
     `<meta property="og:url" content="${url}" />`,
     '<meta property="og:site_name" content="Hustlify Sales School" />',
     `<meta property="og:image" content="${image}" />`,
@@ -78,7 +106,10 @@ for (const page of [...PAGES, NOT_FOUND]) {
   await writeFile(file, html);
 }
 
-const urls = PAGES.filter((page) => !page.noindex).map((page) => `  <url><loc>${SITE}${page.path}</loc></url>`);
+const urls = PAGES.filter((page) => !page.noindex).map((page) => {
+  const lastmod = page.article && (page.article.updated ?? page.article.date);
+  return `  <url><loc>${SITE}${page.path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+});
 await writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,

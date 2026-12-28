@@ -1,5 +1,7 @@
 // Search metadata for every page. The build writes it into each page's HTML and
 // Seo.jsx keeps it current while visitors move between pages.
+import { ARTICLES, articlePath } from '../pages/blog/articles';
+
 export const SITE = 'https://www.hustlify.in';
 
 export const PAGES = [
@@ -38,7 +40,13 @@ export const PAGES = [
     description:
       'Discover the best sales training companies in India and learn how to choose the right program to close more deals.',
   },
-  // Not for search results: a download form, and blog posts that have no text yet.
+  ...ARTICLES.map((article) => ({
+    path: articlePath(article),
+    title: article.seoTitle,
+    description: article.description,
+    article,
+  })),
+  // Not for search results: a download form, and old blog posts that have no text.
   {
     path: '/form/',
     title: 'Download Free Sales Resources | Hustlify',
